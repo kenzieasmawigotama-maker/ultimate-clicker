@@ -1,0 +1,197 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Clicker</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#101027,#24134b);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+}
+header {
+    padding: 25px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #b99aff;
+}
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 20px;
+}
+.balance {
+    font-size: 35px;
+    font-weight: bold;
+    margin: 25px;
+    color: #ffd54a;
+}
+.coin {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 8px solid #ffdf69;
+    background: linear-gradient(145deg,#ffed83,#e99c00);
+    font-size: 85px;
+    cursor: pointer;
+    box-shadow: 0 0 35px #ffbd36;
+    transition: .1s;
+}
+.coin:active { transform: scale(.90); }
+.stats {
+    margin: 20px;
+    color: #c8c3e8;
+}
+.shop {
+    background: #211c3b;
+    padding: 20px;
+    border-radius: 18px;
+    margin-top: 30px;
+}
+.shop h2 { color: #c5a5ff; }
+.item {
+    background: #352b59;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 17px;
+    cursor: pointer;
+    background: #9b70ff;
+    color: white;
+    font-weight: bold;
+}
+button:hover { background: #7950d9; }
+button:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+.reset {
+    margin: 25px;
+    background: #e34d66;
+}
+</style>
+</head>
+<body>
+
+<header>⚡ ULTIMATE CLICKER ⚡</header>
+
+<div class="container">
+
+<div class="balance">
+🪙 <span id="coins">0</span>
+</div>
+
+<button class="coin" onclick="clickCoin()">🪙</button>
+
+<div class="stats">
+Per Click: +<span id="power">1</span> |
+Auto Click: <span id="auto">0</span>/detik
+</div>
+
+<div class="shop">
+<h2>🛒 UPGRADE SHOP</h2>
+
+<div class="item">
+<div>
+<strong>💪 Strong Click</strong><br>
+Harga: <span id="clickCost">25</span> Coins
+</div>
+<button onclick="buyClick()">BUY</button>
+</div>
+
+<div class="item">
+<div>
+<strong>🤖 Auto Clicker</strong><br>
+Harga: <span id="autoCost">100</span> Coins
+</div>
+<button onclick="buyAuto()">BUY</button>
+</div>
+</div>
+
+<button class="reset" onclick="resetGame()">RESET GAME</button>
+
+</div>
+
+<script>
+let coins = Number(localStorage.getItem("coins")) || 0;
+let power = Number(localStorage.getItem("power")) || 1;
+let auto = Number(localStorage.getItem("auto")) || 0;
+let clickCost = Number(localStorage.getItem("clickCost")) || 25;
+let autoCost = Number(localStorage.getItem("autoCost")) || 100;
+
+function save() {
+    localStorage.setItem("coins", coins);
+    localStorage.setItem("power", power);
+    localStorage.setItem("auto", auto);
+    localStorage.setItem("clickCost", clickCost);
+    localStorage.setItem("autoCost", autoCost);
+}
+
+function update() {
+    document.getElementById("coins").textContent = Math.floor(coins).toLocaleString("id-ID");
+    document.getElementById("power").textContent = power;
+    document.getElementById("auto").textContent = auto;
+    document.getElementById("clickCost").textContent = clickCost;
+    document.getElementById("autoCost").textContent = autoCost;
+    save();
+}
+
+function clickCoin() {
+    coins += power;
+    update();
+}
+
+function buyClick() {
+    if (coins >= clickCost) {
+        coins -= clickCost;
+        power += 1;
+        clickCost = Math.floor(clickCost * 1.6);
+        update();
+    }
+}
+
+function buyAuto() {
+    if (coins >= autoCost) {
+        coins -= autoCost;
+        auto += 1;
+        autoCost = Math.floor(autoCost * 1.8);
+        update();
+    }
+}
+
+function resetGame() {
+    if (confirm("Yakin ingin menghapus semua progress?")) {
+        coins = 0;
+        power = 1;
+        auto = 0;
+        clickCost = 25;
+        autoCost = 100;
+        update();
+    }
+}
+
+setInterval(() => {
+    coins += auto;
+    update();
+}, 1000);
+
+update();
+</script>
+
+</body>
+</html>
+```
